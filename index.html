@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Naomi & Joseph | 13.11.25</title>
+
+    <!-- Fuentes Elegantes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Librerías -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"
+    ></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "love-dark": "#0a0a0a",
+              "love-pink": "#ff8fa3",
+              "love-red": "#ff4d6d",
+              "love-gold": "#c9b037",
+            },
+            fontFamily: {
+              script: ['"Dancing Script"', "cursive"],
+              serif: ['"Cormorant Garamond"', "serif"],
+              sans: ['"Montserrat"', "sans-serif"],
+            },
+            animation: {
+              "float-slow": "float 8s ease-in-out infinite",
+              "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+              "spin-slow": "spin 12s linear infinite",
+            },
+            keyframes: {
+              float: {
+                "0%, 100%": { transform: "translateY(0)" },
+                "50%": { transform: "translateY(-20px)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      :root {
+        --cursor-size: 20px;
+      }
+
+      body {
+        background-color: #050505;
+        color: #fff;
+        overflow-x: hidden;
+      }
+
+      /* Cursor Personalizado (Solo Desktop) */
+      @media (min-width: 768px) {
+        body {
+          cursor: none;
+        }
+        .custom-cursor {
+          position: fixed;
+          width: var(--cursor-size);
+          height: var(--cursor-size);
+          border: 1px solid rgba(255, 143, 163, 0.5);
+          background: rgba(255, 143, 163, 0.1);
+          border-radius: 50%;
+          pointer-events: none;
+          z-index: 9999;
+          transform: translate(-50%, -50%);
+          transition: width 0.3s, height 0.3s, background 0.3s;
+          mix-blend-mode: difference;
+        }
+        .custom-cursor.hovered {
+          width: 50px;
+          height: 50px;
+          background: rgba(255, 143, 163, 0.3);
+          border-color: #ff4d6d;
+        }
+      }
+
+      /* Textura de Grano */
+      .noise-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 90;
+        opacity: 0.04;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      }
+
+      .glow-text {
+        text-shadow: 0 0 20px rgba(255, 77, 109, 0.4),
+          0 0 40px rgba(255, 77, 109, 0.2);
+      }
+
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+      }
+
+      .reveal-on-scroll {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+      }
+      .reveal-on-scroll.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .delay-100 {
+        transition-delay: 100ms;
+      }
+      .delay-200 {
+        transition-delay: 200ms;
+      }
+
+      /* Animación de fondo (Corazones) */
+      .heart-bg {
+        position: fixed;
+        color: #ff4d6d;
+        font-size: 20px;
+        z-index: 0;
+        animation: floatUp linear infinite;
+        opacity: 0;
+      }
+      @keyframes floatUp {
+        0% {
+          transform: translateY(100vh) scale(0);
+          opacity: 0;
+        }
+        20% {
+          opacity: 0.6;
+        }
+        100% {
+          transform: translateY(-10vh) scale(1.5);
+          opacity: 0;
+        }
+      }
+
+      /* Mejoras para móviles */
+      @media (max-width: 767px) {
+        .title-fix {
+          font-size: 4rem !important;
+          line-height: 1.1 !important;
+        }
+
+        .text-mobile-fix {
+          font-size: 1.25rem !important;
+        }
+
+        .subtitle-mobile-fix {
+          font-size: 1.1rem !important;
+        }
+
+        .scroll-indicator {
+          left: 50% !important;
+          transform: translateX(-50%) !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body
+    x-data="romanticApp()"
+    x-init="initApp()"
+    class="antialiased selection:bg-love-pink selection:text-white"
+  >
+    <!-- Cursor (Solo visible en desktop por CSS) -->
+    <div id="cursor" class="custom-cursor hidden md:block"></div>
+    <div class="noise-overlay"></div>
+
+    <!-- Audio Player UI -->
+    <div
+      class="fixed bottom-4 right-4 z-50 transition-all duration-500"
+      :class="started ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
+    >
+      <button
+        @click="toggleMusic"
+        class="glass-panel p-2 md:p-3 rounded-full hover:bg-white/10 transition group flex items-center gap-3 pr-4 md:pr-5"
+      >
+        <div
+          class="relative w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full border border-white/20 bg-black/30"
+          :class="isPlaying ? 'animate-spin-slow' : ''"
+        >
+          <span class="text-xl md:text-2xl">🎵</span>
+        </div>
+        <div class="text-left">
+          <p
+            class="text-[10px] md:text-xs text-gray-400 uppercase tracking-widest"
+          >
+            Música
+          </p>
+          <p
+            class="text-sm font-bold text-love-pink"
+            x-text="isPlaying ? 'Sonando...' : 'Pausa'"
+          ></p>
+        </div>
+      </button>
+    </div>
+
+    <!-- Audio Source Corregido -->
+    <audio x-ref="bgMusic" loop>
+      <source
+        src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-wedding-111663.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+
+    <!-- Fondo -->
+    <div class="fixed inset-0 w-full h-full overflow-hidden -z-10">
+      <div
+        class="absolute top-[-10%] left-[-10%] w-[80vw] h-[80vw] bg-purple-900/30 rounded-full mix-blend-screen filter blur-[80px] animate-blob"
+      ></div>
+      <div
+        class="absolute bottom-[-10%] right-[-10%] w-[80vw] h-[80vw] bg-love-pink/20 rounded-full mix-blend-screen filter blur-[80px] animate-blob animation-delay-2000"
+      ></div>
+    </div>
+
+    <template x-for="i in 15">
+      <div
+        class="heart-bg"
+        :style="`left: ${Math.random() * 100}vw; animation-duration: ${Math.random() * 5 + 10}s; animation-delay: -${Math.random() * 10}s; font-size: ${Math.random() * 20 + 15}px`"
+      >
+        ❤
+      </div>
+    </template>
+
+    <!-- INTRO PANTALLA -->
+    <div
+      x-show="!started"
+      class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black transition duration-1000 ease-in-out px-4"
+    >
+      <div
+        class="text-center space-y-8 md:space-y-10 p-4 relative z-10 w-full max-w-lg"
+      >
+        <div class="relative inline-block">
+          <!-- Título Intro -->
+          <h1
+            class="text-6xl md:text-9xl font-script text-white animate__animated animate__fadeInDown title-fix glow-text leading-tight"
+          >
+            Naomi <br class="md:hidden" />
+            & Joseph
+          </h1>
+          <div
+            class="absolute -bottom-4 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-love-pink to-transparent animate__animated animate__zoomIn animate__delay-1s"
+          ></div>
+        </div>
+
+        <p
+          class="text-gray-300 text-lg md:text-lg font-serif italic tracking-[0.1em] animate__animated animate__fadeInUp animate__delay-1s px-2 text-mobile-fix"
+        >
+          "Hay historias que merecen ser contadas para siempre."
+        </p>
+
+        <button
+          @click="startExperience"
+          class="relative px-8 py-4 md:px-10 group overflow-hidden rounded-full bg-transparent border border-love-pink/50 text-white shadow-[0_0_20px_rgba(251,113,133,0.3)] transition-all duration-500 hover:shadow-[0_0_40px_rgba(251,113,133,0.6)] animate__animated animate__fadeInUp animate__delay-2s w-full md:w-auto"
+        >
+          <span
+            class="absolute inset-0 w-full h-full bg-gradient-to-r from-love-pink to-purple-600 opacity-0 group-hover:opacity-20 transition-opacity duration-500"
+          ></span>
+          <span
+            class="relative flex items-center justify-center gap-3 font-sans font-normal tracking-widest uppercase text-base md:text-base"
+          >
+            <span>Comenzar Historia</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div
+      x-show="started"
+      x-transition:enter="transition ease-out duration-[1500ms]"
+      x-transition:enter-start="opacity-0 blur-lg scale-95"
+      x-transition:enter-end="opacity-100 blur-0 scale-100"
+      class="relative min-h-screen pb-20"
+    >
+      <!-- HERO SECTION -->
+      <header
+        class="h-screen flex flex-col items-center justify-center relative overflow-hidden perspective-1000"
+      >
+        <div class="absolute inset-0 z-0">
+          <img
+            src="https://lh3.googleusercontent.com/d/1k24LeX26o1R6z8aOwxbb9uJx9i5NiCji=rw"
+            class="w-full h-full object-cover opacity-50 scale-110"
+            id="hero-bg"
+            alt="Fondo"
+          />
+        </div>
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-[#050505] via-black/40 to-black/60 z-10"
+        ></div>
+
+        <div class="relative z-20 text-center px-4 w-full">
+          <p
+            class="font-sans text-love-pink tracking-[0.3em] md:tracking-[0.5em] text-base md:text-base mb-6 animate__animated animate__fadeInDown animate__delay-1s border-b border-white/20 inline-block pb-2"
+          >
+            NUESTRA AVENTURA
+          </p>
+          <!-- Título Hero -->
+          <h1
+            class="font-script text-5xl md:text-[9rem] leading-none text-white mb-6 glow-text animate__animated animate__fadeInUp animate__delay-1s"
+          >
+            Naomi <span class="text-love-pink block md:inline">&</span> Joseph
+          </h1>
+          <p
+            class="font-serif text-xl md:text-3xl text-gray-200 max-w-sm md:max-w-3xl mx-auto leading-relaxed animate__animated animate__fadeInUp animate__delay-2s opacity-90 px-4 subtitle-mobile-fix"
+          >
+            <span class="italic text-love-pink">"</span>Y de repente, todas las
+            canciones de amor empezaron a tener sentido.<span
+              class="italic text-love-pink"
+              >"</span
+            >
+          </p>
+        </div>
+
+        <!-- FLECHA DE SCROLL GRANDE -->
+        <div
+          class="scroll-indicator absolute bottom-12 md:bottom-10 left-1/2 transform -translate-x-1/2 z-20 animate-bounce cursor-pointer"
+          onclick="window.scrollTo({top: window.innerHeight, behavior: 'smooth'})"
+        >
+          <span
+            class="text-white text-base md:text-base font-semibold tracking-widest uppercase mb-3 block text-center drop-shadow-md"
+            >Desliza</span
+          >
+          <!-- Icono agrandado -->
+          <svg
+            class="w-10 h-10 md:w-12 md:h-12 mx-auto text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              d="M19 14l-7 7m0 0l-7-7m7 7V3"
+            ></path>
+          </svg>
+        </div>
+      </header>
+
+      <!-- SECCIÓN FECHAS -->
+      <section
+        class="container mx-auto px-4 md:px-6 py-24 md:py-32 relative z-20"
+      >
+        <div
+          class="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-love-pink/30 to-transparent hidden md:block"
+        ></div>
+
+        <div
+          class="flex flex-col md:grid md:grid-cols-2 gap-12 md:gap-24 items-center"
+        >
+          <!-- Encuentro -->
+          <div class="w-full reveal-on-scroll relative md:text-right" data-tilt>
+            <div
+              class="glass-panel p-8 md:p-10 rounded-3xl border-l-4 md:border-l-0 md:border-r-4 border-purple-500/50 relative overflow-hidden"
+            >
+              <h3
+                class="font-serif italic text-3xl md:text-4xl text-purple-300 mb-2"
+              >
+                El Encuentro
+              </h3>
+              <p
+                class="font-sans font-bold text-5xl md:text-6xl text-white mb-2 tracking-tighter"
+              >
+                07.11
+              </p>
+              <p
+                class="text-gray-300 font-sans tracking-widest text-sm uppercase mt-4"
+              >
+                El inicio de la magia
+              </p>
+            </div>
+          </div>
+
+          <!-- El SÍ -->
+          <div class="w-full reveal-on-scroll delay-200 relative" data-tilt>
+            <div
+              class="glass-panel p-8 md:p-10 rounded-3xl border-l-4 border-love-pink/50 relative overflow-hidden group"
+            >
+              <div class="flex flex-wrap items-center gap-3 mb-2">
+                <h3
+                  class="font-serif italic text-3xl md:text-4xl text-love-pink"
+                >
+                  El "Sí"
+                </h3>
+                <span
+                  class="px-3 py-1 bg-love-pink/20 text-love-pink text-xs font-bold rounded-full uppercase tracking-wider border border-love-pink/30"
+                  >20:00 PM</span
+                >
+              </div>
+              <p
+                class="font-sans font-bold text-5xl md:text-6xl text-white mb-2 tracking-tighter"
+              >
+                13.11
+              </p>
+              <p
+                class="text-gray-200 font-serif italic text-lg mt-4 leading-relaxed"
+              >
+                "Joseph preguntó, Naomi aceptó, y el universo sonrió."
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALERÍA -->
+      <section class="container mx-auto px-4 py-16 md:py-20 overflow-hidden">
+        <div class="text-center mb-16 reveal-on-scroll">
+          <span
+            class="text-love-pink text-4xl md:text-5xl block mb-4 animate-pulse-slow"
+            >❦</span
+          >
+          <h2 class="font-serif text-4xl md:text-6xl text-white">
+            Nuestros Momentos
+          </h2>
+        </div>
+
+        <div
+          class="flex flex-col md:flex-row justify-center items-center gap-12 md:gap-16"
+        >
+          <!-- Foto 1 -->
+          <div
+            class="relative w-full max-w-[300px] h-[400px] reveal-on-scroll"
+            data-tilt
+          >
+            <div
+              class="absolute inset-0 bg-white p-3 pb-12 shadow-2xl transform md:rotate-[-6deg] rounded-sm"
+            >
+              <img
+                src="https://lh3.googleusercontent.com/d/1k24LeX26o1R6z8aOwxbb9uJx9i5NiCji=rw"
+                class="w-full h-full object-cover filter grayscale hover:grayscale-0 transition duration-500"
+                alt="Amor 1"
+              />
+              <div class="absolute bottom-3 left-0 w-full text-center">
+                <p class="font-script text-2xl text-gray-800">Magia Pura</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Foto 2 -->
+          <div
+            class="relative w-full max-w-[320px] h-[450px] z-10 reveal-on-scroll delay-100"
+            data-tilt
+          >
+            <div
+              class="absolute inset-0 bg-white p-3 pb-12 shadow-2xl transform md:rotate-[3deg] rounded-sm"
+            >
+              <img
+                src="https://lh3.googleusercontent.com/d/12Me_5t1coN8yAOy4wNe4Qd7xm2WTLrWu=rw"
+                class="w-full h-full object-cover"
+                alt="Amor 2"
+              />
+              <div class="absolute bottom-4 left-0 w-full text-center">
+                <p class="font-script text-3xl text-love-red font-bold">
+                  Nosotros
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Foto 3 -->
+          <div
+            class="relative w-full max-w-[300px] h-[400px] reveal-on-scroll delay-200"
+            data-tilt
+          >
+            <div
+              class="absolute inset-0 bg-white p-3 pb-12 shadow-2xl transform md:rotate-[-3deg] rounded-sm"
+            >
+              <img
+                src="https://lh3.googleusercontent.com/d/1ZuiIgNYN1kIEzg627t03_F5H76qv9U0s=rw"
+                class="w-full h-full object-cover filter sepia-[.3]"
+                alt="Amor 3"
+              />
+              <div class="absolute bottom-3 left-0 w-full text-center">
+                <p class="font-script text-2xl text-gray-800">Eternidad</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTADOR -->
+      <section
+        class="container mx-auto px-4 py-24 md:py-32 text-center relative"
+      >
+        <h2
+          class="font-sans font-light text-lg md:text-2xl mb-10 tracking-[0.2em] text-gray-300 reveal-on-scroll"
+        >
+          TIEMPO DESDE ESE <span class="text-love-pink font-bold">SÍ</span>
+        </h2>
+
+        <div
+          class="grid grid-cols-2 md:flex md:flex-wrap justify-center gap-4 md:gap-10 reveal-on-scroll delay-100 max-w-sm md:max-w-none mx-auto"
+        >
+          <template
+            x-for="(val, label) in { Días: time.days, Horas: time.hours, Minutos: time.minutes, Segundos: time.seconds }"
+          >
+            <div
+              class="glass-panel aspect-square md:w-40 md:h-48 rounded-2xl flex flex-col items-center justify-center p-2"
+            >
+              <span
+                class="font-sans font-bold text-4xl md:text-6xl text-white"
+                x-text="val"
+                >0</span
+              >
+              <span
+                class="text-xs md:text-sm uppercase mt-2 tracking-widest text-gray-300"
+                x-text="label"
+              ></span>
+            </div>
+          </template>
+        </div>
+
+        <p
+          class="mt-12 text-gray-300 font-serif italic text-lg reveal-on-scroll delay-200 px-6"
+        >
+          "Cada segundo cuenta si es contigo."
+        </p>
+      </section>
+
+      <!-- CARTA FINAL -->
+      <section
+        class="max-w-3xl mx-auto px-4 md:px-6 py-10 mb-20 reveal-on-scroll"
+      >
+        <div
+          class="glass-panel p-8 md:p-20 rounded-2xl relative text-center bg-[#050505]/80 border border-white/10"
+        >
+          <div class="text-5xl md:text-6xl mb-6 md:mb-8 animate-float-slow">
+            💌
+          </div>
+
+          <h3
+            class="font-sans text-xs md:text-sm tracking-[0.3em] text-love-pink mb-6 uppercase"
+          >
+            Una promesa
+          </h3>
+
+          <p
+            class="font-serif text-xl md:text-3xl leading-relaxed text-gray-200 mb-8 md:mb-10"
+          >
+            "Naomi, gracias por elegirme. Prometo que cada día marcado en ese
+            contador será un recuerdo que valga la pena atesorar. Eres mi hoy y
+            todos mis mañanas."
+          </p>
+
+          <div
+            class="w-full h-px bg-gradient-to-r from-transparent via-gray-700 to-transparent mb-8"
+          ></div>
+
+          <div
+            class="font-script text-4xl md:text-6xl text-love-pink transform -rotate-2"
+          >
+            Te quiere, Joseph
+          </div>
+        </div>
+      </section>
+
+      <footer
+        class="text-center text-gray-500 text-xs py-8 border-t border-white/5"
+      >
+        <p class="tracking-widest mb-2">NAOMI & JOSEPH © 2025</p>
+      </footer>
+    </div>
+
+    <!-- SCRIPT LÓGICA -->
+    <script>
+      function romanticApp() {
+        return {
+          started: false,
+          isPlaying: false,
+          time: { days: 0, hours: 0, minutes: 0, seconds: 0 },
+          timerInterval: null,
+
+          initApp() {
+            // Vanilla Tilt setup
+            setTimeout(() => {
+              if (window.VanillaTilt) {
+                // Desactivar tilt en móviles para mejorar rendimiento si es necesario
+                const isMobile = window.innerWidth < 768;
+                VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
+                  max: isMobile ? 5 : 10,
+                  speed: 400,
+                  glare: true,
+                  "max-glare": 0.2,
+                });
+              }
+            }, 100);
+
+            // Cursor Logic (Solo Desktop)
+            const cursor = document.getElementById("cursor");
+            const heroBg = document.getElementById("hero-bg");
+
+            if (window.matchMedia("(min-width: 768px)").matches) {
+              document.addEventListener("mousemove", (e) => {
+                cursor.style.left = e.clientX + "px";
+                cursor.style.top = e.clientY + "px";
+
+                if (heroBg && this.started) {
+                  const x = (window.innerWidth - e.pageX * 2) / 100;
+                  const y = (window.innerHeight - e.pageY * 2) / 100;
+                  heroBg.style.transform = `scale(1.1) translate(${x}px, ${y}px)`;
+                }
+              });
+
+              document.querySelectorAll("a, button").forEach((el) => {
+                el.addEventListener("mouseenter", () =>
+                  cursor.classList.add("hovered")
+                );
+                el.addEventListener("mouseleave", () =>
+                  cursor.classList.remove("hovered")
+                );
+              });
+            }
+
+            // Scroll Observer
+            const observer = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                  }
+                });
+              },
+              { threshold: 0.1 }
+            );
+
+            this.$watch("started", (value) => {
+              if (value) {
+                setTimeout(() => {
+                  document
+                    .querySelectorAll(".reveal-on-scroll")
+                    .forEach((el) => observer.observe(el));
+                }, 100);
+              }
+            });
+          },
+
+          startExperience() {
+            this.started = true;
+            this.toggleMusic();
+            this.startTimer();
+          },
+
+          toggleMusic() {
+            const audio = this.$refs.bgMusic;
+            if (this.isPlaying) {
+              audio.pause();
+            } else {
+              audio
+                .play()
+                .catch((e) => console.log("Audio autoplay prevented"));
+            }
+            this.isPlaying = !this.isPlaying;
+          },
+
+          startTimer() {
+            // FECHA: 13 Noviembre 2025, 20:00
+            const startDate = new Date("2025-11-13T20:00:00").getTime();
+
+            this.timerInterval = setInterval(() => {
+              const now = new Date().getTime();
+              let distance = now - startDate;
+              distance = Math.abs(distance);
+
+              this.time.days = Math.floor(distance / (1000 * 60 * 60 * 24));
+              this.time.hours = Math.floor(
+                (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+              );
+              this.time.minutes = Math.floor(
+                (distance % (1000 * 60 * 60)) / (1000 * 60)
+              );
+              this.time.seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            }, 1000);
+          },
+        };
+      }
+    </script>
+  </body>
+</html>
